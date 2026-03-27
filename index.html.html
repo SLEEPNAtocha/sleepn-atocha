@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SLEEP'N">
+<title>SLEEP'N Atocha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --brand:#333E48;--blue-light:#97D4E9;--blue-mid:#57C0E8;
+  --lime:#E1E61E;--orange:#FF8F12;--bg:#F8F8F6;
+  --white:#FFFFFF;--border:rgba(51,62,72,0.10);
+  --text-muted:#7a8690;--text-label:#9aa4ab;
+}
+html,body{height:100%;background:#1a1a1a;display:flex;justify-content:center;align-items:flex-start;font-family:"DM Sans",sans-serif;overflow:hidden}
+#app{width:100%;max-width:430px;height:100vh;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+/* HERO */
+.hero{background:var(--brand);padding:env(safe-area-inset-top,44px) 20px 20px;flex-shrink:0;position:relative}
+.hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.logo-img{height:32px;width:auto;filter:invert(1);display:block}
+.lang-toggle{display:flex;background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.18);border-radius:8px;overflow:hidden}
+.lang-btn{padding:6px 13px;font-size:11px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,0.4);cursor:pointer;transition:all .18s;user-select:none}
+.lang-btn.active{background:var(--blue-mid);color:#fff}
+
+/* WIFI BAR */
+.wifi-bar{background:rgba(255,255,255,0.07);border:0.5px solid rgba(255,255,255,0.12);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.wifi-credentials{flex:1;display:flex;gap:8px;flex-wrap:wrap}
+.wifi-pill{background:rgba(151,212,233,0.15);border:0.5px solid rgba(151,212,233,0.25);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--blue-light);letter-spacing:.04em;white-space:nowrap;flex:1;text-align:center}
+
+/* BOTTOM NAV HOME */
+.home-footer{background:var(--white);border-top:0.5px solid rgba(51,62,72,0.08);display:flex;align-items:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));flex-shrink:0}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;cursor:pointer;text-decoration:none}
+.nav-item svg{display:block}
+.nav-label{font-size:10px;font-weight:500;color:var(--text-label);letter-spacing:.03em}
+.nav-item.active .nav-label{color:var(--brand);font-weight:700}
+
+/* MAIN SCROLL */
+.main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:16px 20px calc(10px)}
+.main::-webkit-scrollbar{display:none}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* CARD */
+.card{background:var(--white);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .15s;position:relative;min-height:140px;display:flex;flex-direction:column;text-decoration:none}
+.card:active{transform:scale(0.97)}
+.card-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.13;transition:opacity .3s;border-radius:16px}
+.card:active .card-bg{opacity:.18}
+.card-accent{height:3px;flex-shrink:0;position:relative;z-index:1}
+.card-body{padding:14px;display:flex;flex-direction:column;flex:1;position:relative;z-index:1}
+.card-icon{font-size:22px;margin-bottom:8px;line-height:1}
+.card-title{font-size:12px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.07em;line-height:1.2}
+.card-sub{font-size:11px;color:var(--text-muted);font-weight:400;margin-top:4px;line-height:1.4}
+.card-arrow{margin-top:auto;padding-top:8px;color:#c8ced3;font-size:16px;align-self:flex-end}
+.t-en{display:none}
+
+/* CARD WIDE */
+.card-wide{grid-column:1/-1;min-height:64px;flex-direction:row;align-items:center}
+.card-wide .card-accent{width:4px;height:auto;align-self:stretch}
+.card-wide .card-body{flex-direction:row;align-items:center;padding:14px 16px;gap:12px}
+.card-wide .card-icon{margin-bottom:0;font-size:20px;flex-shrink:0}
+.card-wide .card-info{flex:1}
+.card-wide .card-title{margin-bottom:2px}
+.card-wide .card-arrow{margin-top:0;padding-top:0;align-self:center}
+
+/* RECEPCION SMALL */
+.card-recep{min-height:64px}
+
+/* ECO CARD */
+.card-eco{background:var(--brand)}
+.card-eco .card-title{color:#fff}
+.card-eco .card-sub{color:rgba(255,255,255,0.55)}
+.card-eco .card-arrow{color:rgba(255,255,255,0.3)}
+.eco-badge{display:inline-flex;align-items:center;gap:4px;background:var(--lime);color:var(--brand);border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;margin-top:8px;width:fit-content}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card{animation:fadeUp .35s ease both}
+.card:nth-child(1){animation-delay:.03s}.card:nth-child(2){animation-delay:.06s}
+.card:nth-child(3){animation-delay:.09s}.card:nth-child(4){animation-delay:.12s}
+.card:nth-child(5){animation-delay:.15s}.card:nth-child(6){animation-delay:.18s}
+.card:nth-child(7){animation-delay:.21s}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-sheet{background:var(--white);border-radius:20px 20px 0 0;width:100%;max-width:430px;padding:0 0 calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .3s cubic-bezier(0.32,0.72,0,1)}
+.modal-overlay.open .modal-sheet{transform:translateY(0)}
+.modal-handle{width:36px;height:4px;background:rgba(51,62,72,0.15);border-radius:2px;margin:12px auto 20px}
+.modal-title{font-size:16px;font-weight:700;color:var(--brand);text-align:center;margin-bottom:6px;padding:0 24px}
+.modal-sub{font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:24px;padding:0 24px;line-height:1.5}
+.modal-btn{display:flex;align-items:center;gap:14px;margin:0 20px 10px;padding:16px 18px;background:var(--bg);border:0.5px solid var(--border);border-radius:14px;cursor:pointer;text-decoration:none;transition:background .15s}
+.modal-btn:active{background:#eeecea}
+.modal-btn-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.modal-btn-text{flex:1}
+.modal-btn-title{font-size:15px;font-weight:600;color:var(--brand);margin-bottom:2px}
+.modal-btn-sub{font-size:12px;color:var(--text-muted)}
+.modal-btn-arrow{color:#c8ced3;font-size:18px}
+
+/* SUBPAGES */
+.subpage{position:fixed;inset:0;background:var(--bg);z-index:150;transform:translateX(100%);transition:transform .32s cubic-bezier(0.32,0.72,0,1);display:flex;flex-direction:column;width:100%;max-width:430px;left:50%;margin-left:-215px}
+@media(max-width:430px){.subpage{left:0;margin-left:0}}
+.subpage.open{transform:translateX(0)}
+.subpage-header{background:var(--brand);height:60px;padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;flex-shrink:0;position:relative}
+.subpage-accent-bar{position:absolute;bottom:0;left:0;right:0;height:3px}
+.back-btn{display:flex;align-items:center;gap:4px;padding:0 16px;height:100%;cursor:pointer;color:rgba(255,255,255,0.85);font-size:14px;font-weight:500;flex-shrink:0;text-decoration:none}
+.subpage-title{flex:1;text-align:center;font-size:13px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.08em;padding-right:60px}
+.subpage-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.subpage-body::-webkit-scrollbar{display:none}
+
+/* COMPONENTS */
+.note-box{background:#F0F5F8;border-left:3px solid var(--blue-mid);border-radius:0 10px 10px 0;padding:12px 14px;font-size:13px;color:#2a3a48;line-height:1.5;margin-bottom:16px}
+.card-video{width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover;margin-bottom:16px;display:block;background:var(--brand)}
+.cta-primary{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;border-radius:12px;padding:15px;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:10px;cursor:pointer;transition:opacity .15s}
+.cta-primary:active{opacity:.85}
+.cta-secondary{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--brand);border:1.5px solid var(--brand);border-radius:12px;padding:14px;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:10px;cursor:pointer}
+.list-item{background:var(--white);border:0.5px solid var(--border);border-radius:12px;padding:15px 16px;display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer;text-decoration:none;transition:background .12s;font-size:15px;color:var(--brand);font-weight:400;min-height:52px}
+.list-item:active{background:#f0f0ee}
+.list-item-arrow{margin-left:auto;color:#c8ced3;font-size:16px;flex-shrink:0}
+.section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-label);margin-bottom:10px;margin-top:4px;padding-left:2px}
+.price-section{background:var(--white);border:0.5px solid var(--border);border-radius:14px;padding:4px 16px;margin-bottom:12px}
+.price-section-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-label);padding:12px 0 4px}
+.price-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:0.5px solid rgba(51,62,72,0.06);font-size:14px}
+.price-row:last-child{border-bottom:none}
+.price-row-name{color:var(--brand);font-weight:400;flex:1;padding-right:12px}
+.price-row-price{color:var(--brand);font-weight:600;white-space:nowrap}
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ch-item{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--brand)}
+.ch-num{font-size:11px;font-weight:700;color:var(--blue-mid);min-width:22px}
+
+/* PDF VIEWER */
+.pdf-embed{width:100%;height:70vh;border-radius:12px;border:0.5px solid var(--border);display:block;margin-bottom:16px;background:#f0f0ee}
+
+/* AMENITIES LIST */
+.amenity-item{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:13px 16px;margin-bottom:8px;font-size:15px;color:var(--brand);display:flex;align-items:center;gap:10px}
+
+/* MAGAZINE CARDS */
+.mag-card{background:var(--white);border:0.5px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;cursor:pointer;text-decoration:none;transition:background .12s}
+.mag-card:active{background:#f0f0ee}
+.mag-logo{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.05em;flex-shrink:0;text-align:center;line-height:1.2}
+.mag-info{flex:1}
+.mag-title{font-size:15px;font-weight:600;color:var(--brand)}
+.mag-desc{font-size:12px;color:var(--text-muted);margin-top:2px;line-height:1.4}
+
+/* SWIPE INDICATOR */
+.swipe-hint{height:5px;width:134px;background:rgba(51,62,72,0.2);border-radius:3px;margin:8px auto 4px}
+
+/* MAP EMBED */
+.map-container{width:100%;border-radius:14px;overflow:hidden;border:0.5px solid var(--border);margin-bottom:16px;position:relative}
+.map-container iframe{width:100%;height:340px;border:none;display:block}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ══════════════ HOME ══════════════ -->
+<div id="home" style="display:flex;flex-direction:column;height:100%;">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
+      <img src="data:image/png;base64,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" alt="SLEEP'N" class="logo-img"
+           onerror="this.style.display='none';document.getElementById('logo-fb').style.display='block'">
+      <div id="logo-fb" style="display:none;background:rgba(255,255,255,0.95);padding:7px 13px;border-radius:4px;">
+        <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:18px;color:#333E48;">SLEEP'N</span>
+      </div>
+      <div class="lang-toggle">
+        <div class="lang-btn active" onclick="setLang('es')">ES</div>
+        <div class="lang-btn" onclick="setLang('en')">EN</div>
+      </div>
+    </div>
+    <div class="wifi-bar">
+      <div style="flex-shrink:0">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#97D4E9" stroke-width="2" stroke-linecap="round">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="#97D4E9" stroke="none"/>
+        </svg>
+      </div>
+      <div class="wifi-credentials">
+        <div class="wifi-pill">WIFI SLEEP'N</div>
+        <div class="wifi-pill">HOLA@SLEEPN</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="main">
+    <div class="grid">
+
+      <!-- HABITACION -->
+      <div class="card" onclick="openPage('habitacion')">
+        <div class="card-bg" style="background-image:url('https://sleepnatocha.com/images/webkit/image/726-image-screen.jpg?1719210588')"></div>
+        <div class="card-accent" style="background:#57C0E8"></div>
+        <div class="card-body">
+          <div class="card-icon">🛏️</div>
+          <div class="card-title"><span class="t-es">Habitación</span><span class="t-en">Room</span></div>
+          <div class="card-sub"><span class="t-es">TV, amenities, clima...</span><span class="t-en">TV, amenities, AC...</span></div>
+          <div class="card-arrow">›</div>
+        </div>
+      </div>
+
+      <!-- ROOFTOP -->
+      <div class="card" onclick="openPage('rooftop')">
+        <div class="card-bg" style="background-image:url('https://sleepnatocha.com/images/webkit/image/728-image-screen.jpg?1719210629')"></div>
+        <div class="card-accent" style="background:#FF8F12"></div>
+        <div class="card-body">
+          <div class="card-icon">🌤️</div>
+          <div class="card-title">Rooftop</div>
+          <div class="card-sub">7:00 – 22:30h</div>
+          <div class="card-arrow">›</div>
+        </div>
+      </div>
+
+      <!-- SHOPPN -->
+      <div class="card" onclick="openPage('shoppn')">
+        <div class="card-bg" style="background-image:url('https://sleepnatocha.com/images/webkit/image/743-image-screen.jpg?1719211668')"></div>
+        <div class="card-accent" style="background:#E1E61E"></div>
+        <div class="card-body">
+          <div class="card-icon">🛍️</div>
+          <div class="card-title">SHOPP'N</div>
+          <div class="card-sub"><span class="t-es">Bebidas y snacks</span><span class="t-en">Drinks & snacks</span></div>
+          <div class="card-arrow">›</div>
+        </div>
+      </div>
+
+      <!-- MADRID -->
+      <div class="card" onclick="openPage('madrid')">
+        <div class="card-bg" style="background-image:url('https://sleepnatocha.com/images/webkit/image/734-image-screen.jpg?1719210719')"></div>
+        <div class="card-accent" style="background:#57C0E8"></div>
+        <div class="card-body">
+          <div class="card-icon">🗺️</div>
+          <div class="card-title">Madrid</div>
+          <div class="card-sub"><span class="t-es">Transporte, tips...</span><span class="t-en">Transport, tips...</span></div>
+          <div class="card-arrow">›</div>
+        </div>
+      </div>
+
+      <!-- GREENN -->
+      <div class="card card-eco" onclick="openPage('greenn')">
+        <div class="card-bg" style="background-image:url('https://sleepnatocha.com/images/webkit/image/425-image-screen.jpg');opacity:.07"></div>
+        <div class="card-accent" style="background:#E1E61E"></div>
+        <div class="card-body">
+          <div class="card-icon">🌱</div>
+          <div class="card-title">GREEN'N</div>
+          <div class="card-sub"><span class="t-es">Neutros CO₂ 2019</span><span class="t-en">Carbon neutral 2019</span></div>
+          <div class="eco-badge">B Corp</div>
+        </div>
+      </div>
+
+      <!-- FEEDBACK -->
+      <div class="card" onclick="openFeedback()">
+        <div class="card-accent" style="background:#97D4E9"></div>
+        <div class="card-body">
+          <div class="card-icon">⭐</div>
+          <div class="card-title"><span class="t-es">Ayúdanos a mejorar</span><span class="t-en">Rate us</span></div>
+          <div class="card-sub"><span class="t-es">Tu opinión importa</span><span class="t-en">Your opinion matters</span></div>
+          <div class="card-arrow">›</div>
+        </div>
+      </div>
+
+      <!-- MAGAZINE -->
+      <div class="card card-wide" onclick="openPage('magazine')">
+        <div class="card-accent" style="background:#97D4E9"></div>
+        <div class="card-body">
+          <div class="card-icon">📰</div>
+          <div class="card-info">
+            <div class="card-title">Magazine</div>
+            <div class="card-sub"><span class="t-es">Revistas & SLEEP'N Mag</span><span class="t-en">Magazines & SLEEP'N Mag</span></div>
+          </div>
+          <div class="card-arrow">›</div>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+  </div><!-- /main -->
+
+  <!-- HOME FOOTER: Nav + Instagram -->
+  <!-- Nav: Inicio · Recepción · Instagram · Reservar · Info -->
+  <div class="home-footer">
+    <div class="nav-item active" style="pointer-events:none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333E48" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="nav-label" style="color:#333E48;font-weight:700"><span class="t-es">Inicio</span><span class="t-en">Home</span></span>
+    </div>
+    <a class="nav-item" href="tel:+34915399807">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9aa4ab" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 19.3 19.3 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6A16 16 0 0 0 14 14.69l.96-1.08a2 2 0 0 1 2.11-.45 19.3 19.3 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span class="nav-label"><span class="t-es">Recepción</span><span class="t-en">Reception</span></span>
+    </a>
+    <div class="nav-item" onclick="window.open('https://www.instagram.com/sleepnhotels','_blank')">
+      <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </div>
+      <span class="nav-label">Instagram</span>
+    </div>
+    <a class="nav-item" href="https://sleepnatocha.com/es/engine" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9aa4ab" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span class="nav-label"><span class="t-es">Reservar</span><span class="t-en">Book</span></span>
+    </a>
+    <div class="nav-item" onclick="openPage('info')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9aa4ab" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span class="nav-label">Info</span>
+    </div>
+  </div>
+
+</div><!-- /#home -->
+
+
+<!-- ══════════════ MODAL FEEDBACK ══════════════ -->
+<div class="modal-overlay" id="modal-feedback" onclick="closeFeedbackOverlay(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title"><span class="t-es">¿Cómo fue tu estancia?</span><span class="t-en">How was your stay?</span></div>
+    <div class="modal-sub"><span class="t-es">Tu opinión nos ayuda a mejorar y que otros viajeros nos encuentren 🙏</span><span class="t-en">Your review helps us improve and helps others find us 🙏</span></div>
+    <a class="modal-btn" href="https://www.tripadvisor.com/Hotel_Review-g187514-d1475454-Reviews-SLEEP_N_Atocha-Madrid.html" target="_blank">
+      <div class="modal-btn-icon" style="background:#F5F5F0">🦉</div>
+      <div class="modal-btn-text"><div class="modal-btn-title">TripAdvisor</div><div class="modal-btn-sub"><span class="t-es">Deja tu reseña</span><span class="t-en">Leave your review</span></div></div>
+      <div class="modal-btn-arrow">›</div>
+    </a>
+    <a class="modal-btn" href="https://www.google.com/travel/hotels/entity/ChcI6Ir-9qrOsdJdGgsvZy8xdGY3Y2RmeBAB/reviews" target="_blank">
+      <div class="modal-btn-icon" style="background:#EAF3FF">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      </div>
+      <div class="modal-btn-text"><div class="modal-btn-title">Google</div><div class="modal-btn-sub"><span class="t-es">Puntúanos en Google</span><span class="t-en">Rate us on Google</span></div></div>
+      <div class="modal-btn-arrow">›</div>
+    </a>
+  </div>
+</div>
+
+
+<!-- ══════════════ HABITACION ══════════════ -->
+<div class="subpage" id="page-habitacion">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('habitacion')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title"><span class="t-es">Habitación</span><span class="t-en">Room</span></div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body">
+    <div class="note-box"><span class="t-es">Si necesitas algo (vaso, cepillo de dientes...) pídelo en recepción.</span><span class="t-en">Need something? (glass, toothbrush...) Just ask at reception.</span></div>
+    <div class="section-label"><span class="t-es">Servicios</span><span class="t-en">Services</span></div>
+    <div class="list-item" onclick="openPage('amenities')">
+      <span>🧴</span><span class="t-es">Amenities</span><span class="t-en">Amenities</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="openPage('tv')">
+      <span>📺</span><span class="t-es">Canales de TV</span><span class="t-en">TV Channels</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="openPage('almohadas')">
+      <span>😴</span><span class="t-es">Carta de Almohadas</span><span class="t-en">Pillow Menu</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="openPage('roomservice')">
+      <span>🍽️</span>Room Service
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="openPage('lavanderia')">
+      <span>👕</span><span class="t-es">Lavandería</span><span class="t-en">Laundry</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="openPage('altavoces')">
+      <span>🎵</span><span class="t-es">Altavoces / Spotify</span><span class="t-en">Speakers / Spotify</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="openPage('colchones')">
+      <span>🛏️</span><span class="t-es">Colchones</span><span class="t-en">Mattresses</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="openPage('plancha')">
+      <span>👔</span><span class="t-es">Plancha</span><span class="t-en">Iron</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="openPage('clima')">
+      <span>🌡️</span><span class="t-es">Climatización</span><span class="t-en">Climate control</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ AMENITIES ══════════════ -->
+<div class="subpage" id="page-amenities">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('amenities')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title">Amenities</div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body">
+    <div class="note-box"><span class="t-es">Si necesitas algo, pídelo en recepción. Disponemos de:</span><span class="t-en">If you need anything, ask at reception. We have:</span></div>
+    <div class="amenity-item">🧴 <span class="t-es">Acondicionador</span><span class="t-en">Conditioner</span></div>
+    <div class="amenity-item">🪒 <span class="t-es">Kit de afeitado</span><span class="t-en">Shaving kit</span></div>
+    <div class="amenity-item">🪥 <span class="t-es">Kit dental</span><span class="t-en">Dental kit</span></div>
+    <div class="amenity-item">🧢 <span class="t-es">Gorro de baño</span><span class="t-en">Shower cap</span></div>
+    <div class="amenity-item">🪮 <span class="t-es">Peine</span><span class="t-en">Comb</span></div>
+    <div class="amenity-item">🥿 <span class="t-es">Zapatillas</span><span class="t-en">Slippers</span></div>
+    <div class="amenity-item">🧴 Body Milk</div>
+    <div class="amenity-item">🥛 <span class="t-es">Vasos desechables</span><span class="t-en">Disposable cups</span></div>
+  </div>
+</div>
+
+
+<!-- ══════════════ ALMOHADAS (PDF embed) ══════════════ -->
+<div class="subpage" id="page-almohadas">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('almohadas')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title"><span class="t-es">Carta de Almohadas</span><span class="t-en">Pillow Menu</span></div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body" style="padding:0">
+    <iframe class="pdf-embed" style="height:100%;border-radius:0;border:none;margin:0"
+      src="https://sleepnservices.creativersion.com/wp-content/uploads/2021/02/almohadas-sleepn.pdf"
+      title="Carta de Almohadas">
+    </iframe>
+  </div>
+</div>
+
+
+<!-- ══════════════ LAVANDERIA ══════════════ -->
+<div class="subpage" id="page-lavanderia">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('lavanderia')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title"><span class="t-es">Lavandería</span><span class="t-en">Laundry</span></div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body">
+    <div class="note-box"><span class="t-es">Pide tu bolsa en recepción.</span><span class="t-en">Ask for your bag at reception.</span></div>
+    <div class="price-section">
+      <div class="price-section-title"><span class="t-es">Precios</span><span class="t-en">Prices</span></div>
+      <div class="price-row">
+        <span class="price-row-name"><span class="t-es">Lavado del contenido de la bolsa</span><span class="t-en">Wash bag contents</span></span>
+        <span class="price-row-price">10 €</span>
+      </div>
+      <div class="price-row">
+        <span class="price-row-name"><span class="t-es">Lavado + planchado del contenido</span><span class="t-en">Wash + iron bag contents</span></span>
+        <span class="price-row-price">20 €</span>
+      </div>
+    </div>
+    <div class="note-box" style="border-left-color:#57C0E8">
+      <span class="t-es">Entrega tu bolsa en recepción y te la devolveremos lista.</span>
+      <span class="t-en">Drop your bag at reception and we'll return it ready.</span>
+    </div>
+    <a class="cta-primary" href="tel:+34915399807">
+      📞 <span class="t-es">Llamar a recepción</span><span class="t-en">Call reception</span>
+    </a>
+  </div>
+</div>
+
+
+<!-- ══════════════ COLCHONES (PDF embed) ══════════════ -->
+<div class="subpage" id="page-colchones">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('colchones')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title"><span class="t-es">Colchones</span><span class="t-en">Mattresses</span></div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body" style="padding:0">
+    <iframe class="pdf-embed" style="height:100%;border-radius:0;border:none;margin:0"
+      src="https://sleepnservices.creativersion.com/wp-content/uploads/2021/03/MATTRESSES.pdf"
+      title="Colchones">
+    </iframe>
+  </div>
+</div>
+
+
+<!-- ══════════════ PLANCHA ══════════════ -->
+<div class="subpage" id="page-plancha">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('plancha')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title"><span class="t-es">Plancha</span><span class="t-en">Iron</span></div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body">
+    <div class="note-box">
+      <span class="t-es">Tenemos planchas a disposición de nuestros clientes. Pídela en recepción.</span>
+      <span class="t-en">We have irons available for our guests. Ask at reception.</span>
+    </div>
+    <div style="background:#fff;border:0.5px solid var(--border);border-radius:16px;padding:24px 20px;text-align:center;margin-bottom:16px">
+      <div style="font-size:48px;margin-bottom:12px">👔</div>
+      <div style="font-size:17px;font-weight:700;color:var(--brand);margin-bottom:8px">
+        <span class="t-es">Plancha disponible</span><span class="t-en">Iron available</span>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.5">
+        <span class="t-es">Solicítala en recepción. Te la llevamos a la habitación.</span>
+        <span class="t-en">Request it at reception. We'll bring it to your room.</span>
+      </div>
+    </div>
+    <a class="cta-primary" href="tel:+34915399807">
+      📞 <span class="t-es">Llamar a recepción</span><span class="t-en">Call reception</span>
+    </a>
+    <div class="note-box" style="border-left-color:#E1E61E;background:#FAFAE8">
+      <span class="t-es">↘ Recuerda devolver la plancha a recepción cuando termines.</span>
+      <span class="t-en">↘ Remember to return the iron to reception when done.</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ ROOM SERVICE ══════════════ -->
+<div class="subpage" id="page-roomservice">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('roomservice')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title">Room Service</div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body">
+    <video class="card-video" autoplay muted loop playsinline>
+      <source src="https://sleepnservices.creativersion.com/wp-content/uploads/2025/10/V_deo-carta-LRS-SleepN-Atocha-1.mp4" type="video/mp4">
+    </video>
+    <div class="note-box">
+      <span class="t-es">Llama a recepción marcando el <strong>9</strong> desde el teléfono de tu habitación.</span>
+      <span class="t-en">Call reception by dialling <strong>9</strong> from your room phone.</span>
+    </div>
+    <a class="cta-primary" href="https://menus.leroomservice.eu/sleepnatocha" target="_blank">
+      🛒 <span class="t-es">Hacer pedido online</span><span class="t-en">Order online</span>
+    </a>
+    <a class="cta-secondary" href="tel:+34917222825">📞 +34 917 222 825</a>
+    <div class="list-item" onclick="window.open('https://sleepnservices.creativersion.com/wp-content/uploads/2026/01/ALERGENOS-ROOM-SERVICE.pdf','_blank')">
+      <span>⚠️</span><span class="t-es">Alérgenos</span><span class="t-en">Allergens</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ ALTAVOCES ══════════════ -->
+<div class="subpage" id="page-altavoces">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('altavoces')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title"><span class="t-es">Altavoces / Spotify</span><span class="t-en">Speakers / Spotify</span></div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body">
+    <video class="card-video" autoplay muted loop playsinline>
+      <source src="https://sleepnservices.creativersion.com/wp-content/uploads/2023/03/Altavoces-1.mp4" type="video/mp4">
+    </video>
+    <div class="note-box">
+      <span class="t-es">Mira al techo — encontrarás tu código Bluetooth. Búscalo en dispositivos Bluetooth por el número de tu habitación.</span>
+      <span class="t-en">Look at the ceiling — you'll find your Bluetooth code. Search for your room number in Bluetooth devices.</span>
+    </div>
+    <a class="cta-primary" href="https://open.spotify.com/user/sleepn-atocha" target="_blank">
+      🎵 <span class="t-es">Playlists de SLEEP'N</span><span class="t-en">SLEEP'N Playlists</span>
+    </a>
+  </div>
+</div>
+
+
+<!-- ══════════════ CLIMATIZACION ══════════════ -->
+<div class="subpage" id="page-clima">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('clima')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title"><span class="t-es">Climatización</span><span class="t-en">Climate</span></div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body">
+    <video class="card-video" autoplay muted loop playsinline>
+      <source src="https://sleepnservices.creativersion.com/wp-content/uploads/2025/01/Calefaccion.mp4" type="video/mp4">
+    </video>
+    <div class="note-box">
+      <span class="t-es">Introduce la tarjeta y enciende el sistema tal y como ves en el vídeo. ¡Así de simple!</span>
+      <span class="t-en">Insert your card and turn on the system as shown. Easy!</span>
+    </div>
+    <div class="note-box" style="border-left-color:#E1E61E;background:#FAFAE8">
+      <span class="t-es">↘ Recuerda apagar el aire cuando abras la ventana.</span>
+      <span class="t-en">↘ Remember to turn off the AC when you open the window.</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ TV ══════════════ -->
+<div class="subpage" id="page-tv">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('tv')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title"><span class="t-es">Canales de TV</span><span class="t-en">TV Channels</span></div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body">
+    <div class="ch-grid">
+      <div class="ch-item"><span class="ch-num">1</span>La 1</div><div class="ch-item"><span class="ch-num">2</span>La 2</div>
+      <div class="ch-item"><span class="ch-num">3</span>Antena 3</div><div class="ch-item"><span class="ch-num">4</span>Cuatro</div>
+      <div class="ch-item"><span class="ch-num">5</span>Telecinco</div><div class="ch-item"><span class="ch-num">6</span>laSexta</div>
+      <div class="ch-item"><span class="ch-num">7</span>Telemadrid</div><div class="ch-item"><span class="ch-num">8</span>24H</div>
+      <div class="ch-item"><span class="ch-num">9</span>CubaVision</div><div class="ch-item"><span class="ch-num">10</span>Telesur</div>
+      <div class="ch-item"><span class="ch-num">11</span>TEN</div><div class="ch-item"><span class="ch-num">12</span>Boing</div>
+      <div class="ch-item"><span class="ch-num">13</span>Clan</div><div class="ch-item"><span class="ch-num">14</span>Teledeporte</div>
+      <div class="ch-item"><span class="ch-num">15</span>Eurosport</div><div class="ch-item"><span class="ch-num">16</span>TV5 Monde</div>
+      <div class="ch-item"><span class="ch-num">17</span>Arirang</div><div class="ch-item"><span class="ch-num">18</span>RTP Int.</div>
+      <div class="ch-item"><span class="ch-num">19</span>HIT TV</div><div class="ch-item"><span class="ch-num">20</span>CNN INT</div>
+      <div class="ch-item"><span class="ch-num">21</span>Bloomberg</div><div class="ch-item"><span class="ch-num">22</span>SKY NEWS</div>
+      <div class="ch-item"><span class="ch-num">23</span>DW English</div><div class="ch-item"><span class="ch-num">24</span>TVMonaco</div>
+      <div class="ch-item"><span class="ch-num">25</span>Al Jazeera</div><div class="ch-item"><span class="ch-num">26</span>SUPER RTL</div>
+      <div class="ch-item"><span class="ch-num">27</span>Voxup TV</div><div class="ch-item"><span class="ch-num">28</span>La Otra</div>
+      <div class="ch-item"><span class="ch-num">29</span>MEGA</div><div class="ch-item"><span class="ch-num">30</span>NEOX</div>
+      <div class="ch-item"><span class="ch-num">31</span>NOVA</div><div class="ch-item"><span class="ch-num">32</span>FDF</div>
+      <div class="ch-item"><span class="ch-num">33</span>Energy</div><div class="ch-item"><span class="ch-num">34</span>Paramount</div>
+      <div class="ch-item"><span class="ch-num">35</span>ATresSeries</div><div class="ch-item"><span class="ch-num">36</span>BeMad</div>
+      <div class="ch-item"><span class="ch-num">37</span>SQUIRREL</div><div class="ch-item"><span class="ch-num">38</span>BOM</div>
+      <div class="ch-item"><span class="ch-num">39</span>DMAX</div><div class="ch-item"><span class="ch-num">40</span>Divinity</div>
+      <div class="ch-item"><span class="ch-num">41</span>Real Madrid TV</div><div class="ch-item"><span class="ch-num">42</span>DKISS</div>
+      <div class="ch-item"><span class="ch-num">43</span>8Madrid</div><div class="ch-item"><span class="ch-num">44</span>El Toro TV</div>
+      <div class="ch-item"><span class="ch-num">45</span>Trece TV</div><div class="ch-item"><span class="ch-num">46</span>DEJATE TV</div>
+      <div class="ch-item"><span class="ch-num">47</span>Canal Galería</div><div class="ch-item"><span class="ch-num">48</span>VEO 7</div>
+      <div class="ch-item"><span class="ch-num">49</span>Libertad Digital</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ ROOFTOP (todo en uno) ══════════════ -->
+<div class="subpage" id="page-rooftop">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('rooftop')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title">Rooftop</div>
+    <div class="subpage-accent-bar" style="background:#FF8F12"></div>
+  </div>
+  <div class="subpage-body">
+    <div class="note-box" style="border-left-color:#FF8F12;background:#FFF8F0">
+      <span class="t-es">Para subir pon la tarjeta de tu habitación en el lector del ascensor. Para bajar no hace falta.</span>
+      <span class="t-en">To go up, place your room card on the elevator reader. No card needed to go down.</span>
+    </div>
+
+    <!-- DESAYUNO BUFFET -->
+    <div style="background:#fff;border:0.5px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:14px">
+      <video style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#333E48" autoplay muted loop playsinline>
+        <source src="https://sleepnservices.creativersion.com/wp-content/uploads/2023/03/video-desayuno-2.mp4" type="video/mp4">
+      </video>
+      <div style="padding:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div style="font-size:14px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.06em">
+            <span class="t-es">🥐 Desayuno Buffet</span><span class="t-en">🥐 Breakfast Buffet</span>
+          </div>
+          <div style="background:#FFF3E0;color:#FF8F12;font-size:11px;font-weight:700;padding:4px 10px;border-radius:10px">7:00–10:30h</div>
+        </div>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:12px">
+          <span class="t-es">Un ambiente tranquilo y agradable con un desayuno buffet de repostería casera en el que tú eliges cuánto y qué quieres comer.<br><br>Tanto si eres de los que buscan un desayuno más ligero con zumo 100% natural y tostadas, como si prefieres un contundente desayuno, ¡el desayuno SLEEP'N está hecho para ti!</span>
+          <span class="t-en">A calm, pleasant atmosphere with a homemade pastry buffet breakfast where you choose how much and what you want to eat.<br><br>Whether you prefer a light breakfast with 100% natural juice and toast, or a hearty one — SLEEP'N breakfast is made for you!</span>
+        </p>
+        <div class="note-box" style="margin-bottom:12px;border-left-color:#FF8F12;background:#FFF8F0">
+          <span class="t-es">El horario se reserva en recepción en tramos de 30 minutos. Si te vas antes de las 7:00h te preparamos un pícnic.</span>
+          <span class="t-en">Slots are booked at reception in 30-minute windows. Leaving before 7:00h? We'll prepare a picnic.</span>
+        </div>
+        <a class="cta-primary" href="tel:+34915399807" style="background:#FF8F12">
+          📞 <span class="t-es">Reservar horario</span><span class="t-en">Book your slot</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- FREE COFFEE -->
+    <div style="background:#fff;border:0.5px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:14px">
+      <img src="https://sleepnatocha.com/images/webkit/image/761-image-screen.jpg?1719212020"
+           style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#333E48"
+           alt="Free Coffee Corner" onerror="this.style.display='none'">
+      <div style="padding:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div style="font-size:14px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.06em">
+            ☕ Free Coffee Corner
+          </div>
+          <div style="background:#FFF3E0;color:#FF8F12;font-size:11px;font-weight:700;padding:4px 10px;border-radius:10px">11:00–22:30h</div>
+        </div>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.6">
+          <span class="t-es">Te invitamos a café, infusiones y bollería en nuestro rooftop. Nada más salir del ascensor lo encontrarás.</span>
+          <span class="t-en">We invite you to coffee, infusions and pastries on our rooftop. You'll find it right as you exit the elevator.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ SHOPP'N ══════════════ -->
+<div class="subpage" id="page-shoppn">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('shoppn')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title">SHOPP'N</div>
+    <div class="subpage-accent-bar" style="background:#E1E61E"></div>
+  </div>
+  <div class="subpage-body">
+    <div class="note-box"><span class="t-es">Drinks, Food & Merch · IVA incluido</span><span class="t-en">Drinks, Food & Merch · VAT included</span></div>
+    <div class="price-section">
+      <div class="price-section-title"><span class="t-es">Agua y Refrescos</span><span class="t-en">Water & Soft Drinks</span></div>
+      <div class="price-row"><span class="price-row-name">Auara</span><span class="price-row-price">2,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Café Illy</span><span class="price-row-price">2,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Infusión</span><span class="price-row-price">1,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Ocean 52 con gas</span><span class="price-row-price">2,20 €</span></div>
+      <div class="price-row"><span class="price-row-name">Refrescos</span><span class="price-row-price">2,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Zumo naranja natural</span><span class="price-row-price">3,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Tónica</span><span class="price-row-price">3,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Café infusión Cupper (20u)</span><span class="price-row-price">4,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Lata Illy 250gr</span><span class="price-row-price">12,00 €</span></div>
+    </div>
+    <div class="price-section">
+      <div class="price-section-title"><span class="t-es">Cerveza</span><span class="t-en">Beer</span></div>
+      <div class="price-row"><span class="price-row-name">Águila</span><span class="price-row-price">3,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Estrella Galicia SIN</span><span class="price-row-price">2,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Estrella Galicia 20cl</span><span class="price-row-price">3,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Estrella Galicia 33cl</span><span class="price-row-price">4,00 €</span></div>
+    </div>
+    <div class="price-section">
+      <div class="price-section-title"><span class="t-es">Vino Tinto</span><span class="t-en">Red Wine</span></div>
+      <div class="price-row"><span class="price-row-name">En tus labios</span><span class="price-row-price">6,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">De Palabra 3/4</span><span class="price-row-price">8,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Originem</span><span class="price-row-price">9,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Trinos</span><span class="price-row-price">12,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Las Letras</span><span class="price-row-price">13,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">La Capital Roble</span><span class="price-row-price">15,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Muss</span><span class="price-row-price">19,00 €</span></div>
+    </div>
+    <div class="price-section">
+      <div class="price-section-title"><span class="t-es">Blanco / Rosado</span><span class="t-en">White / Rosé</span></div>
+      <div class="price-row"><span class="price-row-name">En tu Mirada (blanco)</span><span class="price-row-price">6,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">En tus Manos (rosado)</span><span class="price-row-price">6,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Figueroa Dolce</span><span class="price-row-price">9,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">La Chelo</span><span class="price-row-price">12,00 €</span></div>
+    </div>
+    <div class="price-section">
+      <div class="price-section-title"><span class="t-es">Espirituosos / Cava</span><span class="t-en">Spirits / Cava</span></div>
+      <div class="price-row"><span class="price-row-name">Ron SLEEP'N</span><span class="price-row-price">4,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Vodka SLEEP'N</span><span class="price-row-price">4,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Ron White SLEEP'N</span><span class="price-row-price">4,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Whiskey / Gin SLEEP'N</span><span class="price-row-price">5,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Vermut Zarro 18cl</span><span class="price-row-price">8,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Licor Madroño SLEEP'N</span><span class="price-row-price">9,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Cava</span><span class="price-row-price">11,50 €</span></div>
+    </div>
+    <div class="price-section">
+      <div class="price-section-title"><span class="t-es">Alimentación</span><span class="t-en">Food</span></div>
+      <div class="price-row"><span class="price-row-name">Fruta fresca</span><span class="price-row-price">1,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Patatas</span><span class="price-row-price">1,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Trident</span><span class="price-row-price">2,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Repostería casera</span><span class="price-row-price">2,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Barrita Crujiente</span><span class="price-row-price">3,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Chocolate negro</span><span class="price-row-price">3,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Gazpacho</span><span class="price-row-price">3,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Pipas La Chulapa</span><span class="price-row-price">3,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Sandwich chorizo</span><span class="price-row-price">3,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Sandwich Jamón y Queso</span><span class="price-row-price">3,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Sandwich Tortilla</span><span class="price-row-price">3,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Cacahuetes La Montaña</span><span class="price-row-price">3,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Mini tarta</span><span class="price-row-price">3,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Sandwich Jamón Serrano</span><span class="price-row-price">3,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Tarta casera (porción)</span><span class="price-row-price">3,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Crackers parmesano</span><span class="price-row-price">4,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Ensalada</span><span class="price-row-price">4,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Galletas limón y chía</span><span class="price-row-price">4,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Oh My Sweets Ositos</span><span class="price-row-price">4,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Sandwich Salmón</span><span class="price-row-price">4,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Chocolate vegano pistacho</span><span class="price-row-price">4,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Anacardos Sal de Ibiza</span><span class="price-row-price">5,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Cacahuetes BBQ Sal Ibiza</span><span class="price-row-price">5,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Anacardos La Montaña</span><span class="price-row-price">6,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Mix Luxe Sal de Ibiza</span><span class="price-row-price">6,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Violetas</span><span class="price-row-price">8,00 €</span></div>
+    </div>
+    <div class="price-section">
+      <div class="price-section-title">Sin Gluten</div>
+      <div class="price-row"><span class="price-row-name">Barquillo schar</span><span class="price-row-price">2,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Galletas Mini Choco schar</span><span class="price-row-price">3,50 €</span></div>
+    </div>
+    <div class="price-section">
+      <div class="price-section-title"><span class="t-es">Merchandising</span><span class="t-en">Merch</span></div>
+      <div class="price-row"><span class="price-row-name">Bidón SLEEP'N</span><span class="price-row-price">5,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Poncho compostable</span><span class="price-row-price">4,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Chubasquero Emergency</span><span class="price-row-price">6,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Bolsa ECO</span><span class="price-row-price">6,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Paraguas SLEEP'N</span><span class="price-row-price">9,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Botella acero SLEEP'N</span><span class="price-row-price">11,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Landyard SLEEP'N</span><span class="price-row-price">3,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Libreta SLEEP'N</span><span class="price-row-price">8,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Libreta A4 SLEEP'N</span><span class="price-row-price">9,50 €</span></div>
+      <div class="price-row"><span class="price-row-name">Riñonera</span><span class="price-row-price">35,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Bolsa Hemper</span><span class="price-row-price">35,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Mochila</span><span class="price-row-price">69,00 €</span></div>
+      <div class="price-row"><span class="price-row-name">Colonia Álvarez Gómez</span><span class="price-row-price">25,00 €</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ MADRID ══════════════ -->
+<div class="subpage" id="page-madrid">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('madrid')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title">Madrid</div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body">
+    <div class="list-item" onclick="openPage('mapa')">
+      <span>🗺️</span><span class="t-es">Mapa SLEEP'N</span><span class="t-en">SLEEP'N Map</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="openPage('transporte')">
+      <span>🚇</span><span class="t-es">Transporte público</span><span class="t-en">Public transport</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="openPage('excursiones')">
+      <span>🎟️</span><span class="t-es">Excursiones y entradas</span><span class="t-en">Excursions & tickets</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="openPage('tuktuk')">
+      <span>🛺</span>Eco Tuk Tuk
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="openPage('restaurantes')">
+      <span>🍽️</span><span class="t-es">Restaurantes recomendados</span><span class="t-en">Recommended restaurants</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ MAPA ══════════════ -->
+<div class="subpage" id="page-mapa">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('mapa')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title"><span class="t-es">Mapa SLEEP'N</span><span class="t-en">SLEEP'N Map</span></div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body" style="padding:0">
+    <iframe style="width:100%;height:100%;border:none;display:block"
+      src="https://sleepnservices.creativersion.com/wp-content/uploads/2023/03/Plano-SLEEPN-21-marzo-2023.pdf"
+      title="Mapa SLEEP'N">
+    </iframe>
+  </div>
+</div>
+
+
+<!-- ══════════════ TRANSPORTE ══════════════ -->
+<div class="subpage" id="page-transporte">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('transporte')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title"><span class="t-es">Transporte</span><span class="t-en">Transport</span></div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body">
+    <div class="note-box"><span class="t-es">Tú eliges tu forma de moverte:</span><span class="t-en">You choose how to get around:</span></div>
+    <div class="section-label"><span class="t-es">Transporte público</span><span class="t-en">Public transport</span></div>
+    <div class="amenity-item">🚇 Metro</div>
+    <div class="amenity-item">🚆 Cercanías</div>
+    <div class="amenity-item">🚌 <span class="t-es">Autobús</span><span class="t-en">Bus</span></div>
+    <div class="amenity-item">🚊 Metro ligero</div>
+    <div class="section-label" style="margin-top:16px"><span class="t-es">¿Y si alquilas?</span><span class="t-en">Or rent one?</span></div>
+    <div class="amenity-item">🚲 <span class="t-es">Bicicletas</span><span class="t-en">Bicycles</span></div>
+    <div class="amenity-item">🚗 <span class="t-es">Coches eléctricos</span><span class="t-en">Electric cars</span></div>
+    <div class="amenity-item">🛵 <span class="t-es">Motos eléctricas</span><span class="t-en">Electric scooters</span></div>
+  </div>
+</div>
+
+
+<!-- ══════════════ EXCURSIONES ══════════════ -->
+<div class="subpage" id="page-excursiones">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('excursiones')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title"><span class="t-es">Excursiones</span><span class="t-en">Excursions</span></div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body" style="padding:0">
+    <iframe style="width:100%;height:100%;border:none;display:block"
+      src="https://www.civitatis.com/es/madrid/?ag_aid=53383"
+      title="Civitatis Madrid">
+    </iframe>
+  </div>
+</div>
+
+
+<!-- ══════════════ ECO TUK TUK ══════════════ -->
+<div class="subpage" id="page-tuktuk">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('tuktuk')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title">Eco Tuk Tuk</div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body">
+    <video class="card-video" autoplay muted loop playsinline>
+      <source src="https://sleepnservices.creativersion.com/wp-content/uploads/2021/10/tuk-tuk-compressed.mp4" type="video/mp4">
+    </video>
+    <div class="note-box"><span class="t-es">Pregunta en recepción para reservar tu paseo por Madrid.</span><span class="t-en">Ask at reception to book your Madrid tour.</span></div>
+    <a class="cta-primary" href="tel:+34915399807">📞 <span class="t-es">Reservar en recepción</span><span class="t-en">Book at reception</span></a>
+  </div>
+</div>
+
+
+<!-- ══════════════ RESTAURANTES ══════════════ -->
+<div class="subpage" id="page-restaurantes">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('restaurantes')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title"><span class="t-es">Restaurantes</span><span class="t-en">Restaurants</span></div>
+    <div class="subpage-accent-bar" style="background:#57C0E8"></div>
+  </div>
+  <div class="subpage-body" style="padding:0">
+    <div class="map-container" style="border-radius:0;border:none;margin:0">
+      <iframe
+        src="https://www.google.com/maps/d/u/0/embed?mid=1WL_X1H1MxF3iQZPfFv811Ybxo7OVCuM&ll=40.426988163254464,-3.6903200999999997&z=13"
+        style="width:100%;height:100vh;border:none;display:block"
+        title="Restaurantes recomendados SLEEP'N"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ GREEN'N ══════════════ -->
+<div class="subpage" id="page-greenn">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('greenn')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title">GREEN'N</div>
+    <div class="subpage-accent-bar" style="background:#E1E61E"></div>
+  </div>
+  <div class="subpage-body">
+    <div class="note-box" style="background:#333E48;border-left-color:#E1E61E;color:rgba(255,255,255,0.9)">
+      <strong style="color:#E1E61E">SOMOS NEUTROS EN CARBONO DESDE 2019</strong><br>
+      <span class="t-es">El primer alojamiento en España en serlo.</span>
+      <span class="t-en">The first accommodation in Spain to achieve it.</span>
+    </div>
+    <div class="note-box" style="border-left-color:#E1E61E;background:#FAFAE8">
+      <span class="t-es">↘ Recuerda apagar el aire acondicionado cuando abras la ventana y hacer un uso responsable del agua.</span>
+      <span class="t-en">↘ Remember to turn off the AC when opening the window and use water responsibly.</span>
+    </div>
+    <div class="note-box" style="border-left-color:#E1E61E;background:#FAFAE8">
+      <span class="t-es">⚠ No olvides reciclar. Encontrarás papeleras en tu habitación y zonas comunes.</span>
+      <span class="t-en">⚠ Don't forget to recycle. You'll find bins in your room and common areas.</span>
+    </div>
+    <div class="list-item" onclick="window.open('https://sleepnservices.creativersion.com/wp-content/uploads/2025/04/INFORME-SOSTENIBILIDAD-2024.pdf','_blank')">
+      <span>📄</span><span class="t-es">Memoria Sostenibilidad 2024</span><span class="t-en">Sustainability Report 2024</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="window.open('https://sleepnservices.creativersion.com/wp-content/uploads/2025/04/DOCUMENTACION-SOSTENIBILIDAD-2025.pdf','_blank')">
+      <span>🌿</span><span class="t-es">Doc. Sostenibilidad 2025</span><span class="t-en">Sustainability Doc 2025</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+    <div class="list-item" onclick="window.open('https://sleepnservices.creativersion.com/wp-content/uploads/2025/05/COMO-SER-UN-TURISTA-RESPONSABLE-es.pdf','_blank')">
+      <span>♻️</span><span class="t-es">Cómo ser un turista responsable</span><span class="t-en">How to be a responsible tourist</span>
+      <span class="list-item-arrow">›</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ MAGAZINE ══════════════ -->
+<div class="subpage" id="page-magazine">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('magazine')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title">Magazine</div>
+    <div class="subpage-accent-bar" style="background:#97D4E9"></div>
+  </div>
+  <div class="subpage-body">
+    <div class="note-box"><span class="t-es">Revistas disponibles en recepción y las mejores webs que van con nuestro rollo.</span><span class="t-en">Magazines available at reception and the best reads that match our vibe.</span></div>
+
+    <div class="section-label"><span class="t-es">Revistas con nuestro rollo</span><span class="t-en">Magazines that match our vibe</span></div>
+
+    <div class="mag-card" onclick="window.open('https://ethic.es','_blank')">
+      <div class="mag-logo" style="background:#1a1a2e;color:#97D4E9">ETHIC</div>
+      <div class="mag-info">
+        <div class="mag-title">Ethic</div>
+        <div class="mag-desc"><span class="t-es">Economía, cultura y pensamiento crítico</span><span class="t-en">Economy, culture & critical thinking</span></div>
+      </div>
+      <span style="color:#c8ced3;font-size:18px">›</span>
+    </div>
+
+    <div class="mag-card" onclick="window.open('https://www.sleeper.media','_blank')">
+      <div class="mag-logo" style="background:#2c2c2c;color:#E1E61E">SLEEP<br>ER</div>
+      <div class="mag-info">
+        <div class="mag-title">SLEEPER</div>
+        <div class="mag-desc"><span class="t-es">Diseño hotelero internacional</span><span class="t-en">International hotel design</span></div>
+      </div>
+      <span style="color:#c8ced3;font-size:18px">›</span>
+    </div>
+
+    <div class="mag-card" onclick="window.open('https://www.igluoomagazine.com','_blank')">
+      <div class="mag-logo" style="background:#E8F4F8;color:#333E48">igluu</div>
+      <div class="mag-info">
+        <div class="mag-title">igluu</div>
+        <div class="mag-desc"><span class="t-es">Turismo sostenible y experiencias</span><span class="t-en">Sustainable tourism & experiences</span></div>
+      </div>
+      <span style="color:#c8ced3;font-size:18px">›</span>
+    </div>
+
+    <div class="mag-card" onclick="window.open('https://www.condenasttraveler.com/es','_blank')">
+      <div class="mag-logo" style="background:#f5f0e8;color:#333E48;font-size:9px">CONDÉ<br>NAST</div>
+      <div class="mag-info">
+        <div class="mag-title">Condé Nast Traveler</div>
+        <div class="mag-desc"><span class="t-es">Viajes, lujo y cultura</span><span class="t-en">Travel, luxury & culture</span></div>
+      </div>
+      <span style="color:#c8ced3;font-size:18px">›</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════ INFO ══════════════ -->
+<div class="subpage" id="page-info">
+  <div class="subpage-header">
+    <div class="back-btn" onclick="closePage('info')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span class="t-es">Volver</span><span class="t-en">Back</span>
+    </div>
+    <div class="subpage-title">Info</div>
+    <div class="subpage-accent-bar" style="background:#97D4E9"></div>
+  </div>
+  <div class="subpage-body">
+    <div class="section-label">SLEEP'N Atocha</div>
+    <a class="list-item" href="tel:+34915399807">
+      <span>📞</span> +34 915 399 807 <span class="list-item-arrow">›</span>
+    </a>
+    <a class="list-item" href="mailto:info@sleepnatocha.com">
+      <span>✉️</span> info@sleepnatocha.com <span class="list-item-arrow">›</span>
+    </a>
+    <a class="list-item" href="https://maps.google.com/?q=Calle+Doctor+Drumen+4+Madrid" target="_blank">
+      <span>📍</span> Calle Doctor Drumen 4, 28012 Madrid <span class="list-item-arrow">›</span>
+    </a>
+    <a class="list-item" href="https://admin.guestpro.com/es/webdesk/sleepn" target="_blank">
+      <span>🏨</span><span class="t-es">Check-in online</span><span class="t-en">Online check-in</span>
+      <span class="list-item-arrow">›</span>
+    </a>
+    <div class="section-label" style="margin-top:16px"><span class="t-es">Redes sociales</span><span class="t-en">Social</span></div>
+    <a class="list-item" href="https://www.instagram.com/sleepnhotels" target="_blank">
+      <span>📸</span> @sleepnhotels <span class="list-item-arrow">›</span>
+    </a>
+    <a class="list-item" href="https://open.spotify.com/user/sleepn-atocha" target="_blank">
+      <span>🎵</span> Spotify SLEEP'N <span class="list-item-arrow">›</span>
+    </a>
+  </div>
+</div>
+
+
+</div><!-- /#app -->
+
+<script>
+let currentLang = 'es';
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === lang));
+  document.querySelectorAll('.t-es').forEach(el => el.style.display = lang === 'es' ? '' : 'none');
+  document.querySelectorAll('.t-en').forEach(el => el.style.display = lang === 'en' ? '' : 'none');
+}
+setLang('es');
+
+const pageStack = [];
+function openPage(id) {
+  const el = document.getElementById('page-' + id);
+  if (!el) return;
+  pageStack.push(id);
+  requestAnimationFrame(() => el.classList.add('open'));
+}
+function closePage(id) {
+  const el = document.getElementById('page-' + id);
+  if (!el) return;
+  el.classList.remove('open');
+  const idx = pageStack.lastIndexOf(id);
+  if (idx > -1) pageStack.splice(idx, 1);
+}
+function openFeedback() { document.getElementById('modal-feedback').classList.add('open'); }
+function closeFeedbackOverlay(e) {
+  if (e.target === document.getElementById('modal-feedback')) document.getElementById('modal-feedback').classList.remove('open');
+}
+
+// Swipe back
+let touchStartX = 0;
+document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => {
+  if (e.changedTouches[0].clientX - touchStartX > 80 && touchStartX < 30 && pageStack.length > 0)
+    closePage(pageStack[pageStack.length - 1]);
+}, {passive:true});
+</script>
+</body>
+</html>
